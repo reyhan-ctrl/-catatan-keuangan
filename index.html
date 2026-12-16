@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172b4d">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>Catatan Keuangan Pribadi</title>
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#182230;--muted:#697586;--line:#e6eaf0;--green:#138a55;--red:#d34c4c;--blue:#315bd6;--shadow:0 8px 24px #17233b0b}
@@ -140,6 +143,15 @@ $('exportBtn').addEventListener('click',()=>{
 });
 $('clearBtn').addEventListener('click',()=>{if(confirm('Yakin ingin menghapus SELURUH transaksi dan cicilan? Data tidak bisa dikembalikan.')){transactions=[];installments=[];save();}});
 render();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err => {
+      console.warn("Service worker gagal didaftarkan:", err);
+    });
+  });
+}
+
 </script>
 </body>
 </html>
